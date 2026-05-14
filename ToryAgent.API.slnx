@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ToryAgent.API/ToryAgent.API.csproj" />
+  <Project Path="ToryAgent.Application/ToryAgent.Application.csproj" />
+  <Project Path="ToryAgent.Domain/ToryAgent.Domain.csproj" />
+  <Project Path="ToryAgent.Infrastructure/ToryAgent.Infrastructure.csproj" />
+</Solution>
