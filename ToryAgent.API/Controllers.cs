@@ -1,7 +1,8 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using ToryAgent.Application.Features.AuthService.Commands.Register;
-using ToryAgent.Application.Features.ScriptService.Queries;
+using ToryAgent.Application.Features.ScriptService.Queries.GetScript;
+using ToryAgent.Application.Features.ScriptService.Commands.ExecuteScript;
 
 namespace ToryAgent.API
 {
@@ -29,6 +30,18 @@ namespace ToryAgent.API
             ) =>
             {
                 return await mediator.Send(new GetScriptQuery(), cancellationToken);
+            }).RequireAuthorization();
+
+            app.MapPost("/scripts/execute", async (
+                HttpContext context,
+                IMediator mediator,
+                [FromBody] ExecuteScriptCommand command,
+                CancellationToken cancellationToken
+            ) =>
+            {
+                await mediator.Send(command, cancellationToken);
+
+                return Results.Ok();
             }).RequireAuthorization();
         }
     }

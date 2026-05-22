@@ -1,8 +1,8 @@
 ﻿using MediatR;
-using ToryAgent.Application.Features.ScriptService.Commands;
+using ToryAgent.Application.Features.ScriptService.Commands.RefreshScripts;
 using ToryAgent.Domain.Interfaces;
 
-namespace ToryAgent.Application.Features.ScriptService.Queries
+namespace ToryAgent.Application.Features.ScriptService.Queries.GetScript
 {
     public record GetScriptQuery() : IRequest<List<ScriptViewModel>>;
 

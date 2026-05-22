@@ -36,6 +36,8 @@ namespace ToryAgent.API.Middleware
             if (device == null)
                 return AuthenticateResult.Fail("Device not authorized");
 
+            await _deviceRepository.UpdateLastConnection(device.Id);
+
             var claims = new[] 
             { 
                 new Claim(ClaimTypes.NameIdentifier, "MobileDevice"),

@@ -5,7 +5,9 @@ using Microsoft.EntityFrameworkCore;
 using ToryAgent.API.Middleware;
 using ToryAgent.Application.Background.CpuMonitor;
 using ToryAgent.Application.Background.Pin;
+using ToryAgent.Application.Background.ScriptExecution;
 using ToryAgent.Application.Common;
+using ToryAgent.Application.Services.MemoryScriptTaskQueue;
 using ToryAgent.Application.Services.Pin;
 using ToryAgent.Domain.Interfaces;
 using ToryAgent.Domain.Interfaces.Infra.Configuration;
@@ -46,6 +48,7 @@ namespace ToryAgent.API
             services.AddSingleton<IHardwareInfo, HardwareInfo>();
 
             services.AddSingleton<IPinService, PinService>();
+            services.AddSingleton<IMemoryScriptTaskQueueService, MemoryScriptTaskQueueService>();
             services.AddSingleton<IHardwareService, HardwareService>();
         }
 
@@ -65,6 +68,7 @@ namespace ToryAgent.API
         {
             services.AddHostedService<CpuMonitorWorker>();
             services.AddHostedService<PinWorker>();
+            services.AddHostedService<ScriptExecutionWorker>();
         }
     }
 }

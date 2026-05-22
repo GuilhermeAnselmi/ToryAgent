@@ -4,7 +4,7 @@ using ToryAgent.Domain.Entities.Enums;
 using ToryAgent.Domain.Interfaces;
 using ToryAgent.Domain.Interfaces.Infra.Configuration;
 
-namespace ToryAgent.Application.Features.ScriptService.Commands
+namespace ToryAgent.Application.Features.ScriptService.Commands.RefreshScripts
 {
     public record RefreshScriptsCommand() : IRequest;
 

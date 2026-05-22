@@ -21,5 +21,16 @@ namespace ToryAgent.Infrastructure.Data.Repositories
         {
             return await _db.Devices.FirstOrDefaultAsync(d => d.ApiKey == apiKey);
         }
+
+        public async Task UpdateLastConnection(Guid deviceId, CancellationToken cancellationToken = default)
+        {
+            var device = await _db.Devices.FindAsync(deviceId, cancellationToken);
+
+            if (device != null)
+            {
+                device.LastConnection = DateTime.UtcNow;
+                await _db.SaveChangesAsync(cancellationToken);
+            }
+        }
     }
 }
